@@ -101,7 +101,7 @@ private fun DayGridApp() {
                             val dayNumber = week * 7 + col - firstOffset + 1
                             if (dayNumber in 1..month.lengthOfMonth()) {
                                 val date = month.atDay(dayNumber)
-                                val entry = selected?.entries?.get(date.toString()]
+                                val entry = selected?.entries?.get(date.toString())
                                 val cellColor = if (entry == null) panel else palette.getOrElse(entry.color) { palette[0] }
                                 Box(Modifier.weight(1f).aspectRatio(0.92f).background(cellColor, RoundedCornerShape(10.dp)).clickable { editDate = date }.padding(6.dp)) {
                                     Text(dayNumber.toString(), color = if (entry == null) Color.White else Color.White, fontWeight = if (date == LocalDate.now()) FontWeight.Bold else FontWeight.Normal)
